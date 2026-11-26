@@ -1,223 +1,277 @@
-# 🛡️ MEDIROZA HOSPITAL
-## Web Application Penetration Testing & Security Assessment
+```text
+███╗   ███╗███████╗██████╗ ██╗██████╗  ██████╗ ███████╗ █████╗
+████╗ ████║██╔════╝██╔══██╗██║██╔══██╗██╔═══██╗╚══███╔╝██╔══██╗
+██╔████╔██║█████╗  ██║  ██║██║██████╔╝██║   ██║  ███╔╝ ███████║
+██║╚██╔╝██║██╔══╝  ██║  ██║██║██╔══██╗██║   ██║ ███╔╝  ██╔══██║
+██║ ╚═╝ ██║███████╗██████╔╝██║██║  ██║╚██████╔╝███████╗██║  ██║
+╚═╝     ╚═╝╚══════╝╚═════╝ ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝
+```
+
+<h1 align="center">☠ MEDIROZA HOSPITAL ☠</h1>
+
+<h3 align="center">[ WEB APPLICATION PENETRATION TESTING ]</h3>
 
 <p align="center">
-
-  <img src="https://img.shields.io/badge/CYBERSECURITY-PENETRATION%20TESTING-red?style=for-the-badge&logo=kalilinux&logoColor=white" />
-  <img src="https://img.shields.io/badge/ASSESSMENT-BLACK%20BOX-black?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/PROJECT-2026-darkred?style=for-the-badge" />
-
+  <img src="https://img.shields.io/badge/ROOT-SECURITY%20ASSESSMENT-red?style=for-the-badge&logo=kalilinux&logoColor=white">
+  <img src="https://img.shields.io/badge/MODE-BLACK%20BOX-black?style=for-the-badge">
+  <img src="https://img.shields.io/badge/STATUS-REPORT%20DOCUMENTED-darkred?style=for-the-badge">
 </p>
 
 <p align="center">
-  <b>🔴 THINK LIKE AN ATTACKER. SECURE LIKE A DEFENDER. 🔴</b>
+  <b>◢ ACCESS THE SYSTEM. ANALYZE THE WEAKNESS. SECURE THE NETWORK. ◣</b>
 </p>
 
 ---
 
-## 👩‍💻 Project Information
+## `root@ayesha:~# whoami`
 
-| Field | Details |
+```bash
+┌──(ayesha㉿kali)-[~/mediroza-pentest]
+└─$ whoami
+
+> Ayesha Ramzan
+> Cybersecurity Enthusiast
+> Ethical Hacking | Web Security | Penetration Testing
+> Networkwalks Cybersecurity Internship
+```
+
+## `root@ayesha:~# cat project_info.txt`
+
+| SYSTEM ATTRIBUTE | INFORMATION |
 |---|---|
-| **Project Name** | Mediroza Hospital — Web Application Penetration Testing |
-| **Author** | Ayesha Ramzan |
-| **Organization** | Networkwalks.com |
-| **Program** | Cybersecurity Internship |
-| **Batch** | B084L — Week 04 |
-| **Assessment Type** | Black-Box Penetration Testing |
-| **Target Website** | https://medirozahospital.com/ |
-| **Report** | `Mediroza_Hospital_Penetration_Test_Report-v3.docx` |
+| PROJECT | Mediroza Hospital Security Assessment |
+| TARGET | `medirozahospital.com` |
+| AUTHOR | Ayesha Ramzan |
+| ORGANIZATION | Networkwalks.com |
+| BATCH | B084L |
+| PROJECT WEEK | Week 04 |
+| TESTING MODE | Black-Box Assessment |
+| AUTHORIZATION | 24–29 November 2026 |
+| REPORT | `Mediroza_Hospital_Penetration_Test_Report-v3.docx` |
 
 ---
 
-## 🧠 About The Project
+## `01 // MISSION BRIEFING`
 
-This project demonstrates a practical approach to **Web Application Penetration Testing**, focusing on identifying, analyzing, and documenting security vulnerabilities in a web application.
+> Initializing security assessment...
+>
+> Loading reconnaissance modules...
+>
+> Analyzing attack surface...
+>
+> Reviewing application security...
 
-The assessment follows a black-box security testing methodology, simulating the perspective of an external attacker while operating within the stated authorization scope.
+This project documents a black-box web application penetration testing assessment of Mediroza Hospital.
 
-The primary objective is to identify security weaknesses, evaluate their potential business impact, document technical findings, and recommend effective security improvements.
+The objective was to examine the target application's external attack surface, identify potential security weaknesses, evaluate their impact, and document appropriate defensive recommendations.
 
-**This project covers:**
+**MISSION OBJECTIVES**
 
-- 🔍 Information Gathering & Reconnaissance
-- 💉 SQL Injection & Authentication Security
-- 🔐 PDF Encryption & Password Security Auditing
-- 📂 Directory Enumeration & Information Disclosure
-- 🗄️ Database Backup Exposure Assessment
-- 🛡️ Security Risk Analysis & Remediation
-
----
-
-## 🎯 Project Objectives
-
-1. Perform domain and infrastructure reconnaissance.
-2. Identify exposed directories and potentially sensitive resources.
-3. Assess authentication mechanisms for SQL injection vulnerabilities.
-4. Evaluate password protection on encrypted PDF documents.
-5. Identify publicly exposed database backup artifacts.
-6. Assess potential confidentiality and privacy impacts.
-7. Develop actionable security recommendations.
+- Identify exposed web directories and endpoints.
+- Assess authentication security.
+- Investigate SQL injection indicators.
+- Evaluate encrypted PDF password strength.
+- Identify exposed database backup artifacts.
+- Analyze HTTP security configurations.
+- Document vulnerabilities and remediation strategies.
 
 ---
 
-## ⚔️ Security Assessment Modules
+## `02 // ATTACK SURFACE RECON`
 
-### 🔍 Module 01 — Reconnaissance & Information Gathering
+<kbd>MODULE 01</kbd> `INFORMATION GATHERING`
 
-**Objective:** Collect publicly available information about the target infrastructure and identify exposed web directories.
+**Tools Loaded:**
 
-**Tools Used:**
-- WHOIS
-- DIG
-- CURL
-- FFUF v2.3.0
+```bash
+whois
+dig
+curl -I
+ffuf v2.3.0
+```
 
-**Reported Discoveries:**
+**Reported Discovery Results:**
 
-| Resource | HTTP Status |
+| DISCOVERED PATH | RESPONSE |
 |---|---|
-| `/wp-admin` | 200 |
-| `/old` | 301 |
-| `/robots.txt` | 403 |
+| `/wp-admin` | `200 OK` |
+| `/old` | `301 Redirect` |
+| `/robots.txt` | `403 Forbidden` |
 
-**Focus Areas:**
-- Domain registration information
-- DNS infrastructure
-- Web server response headers
-- Directory and endpoint discovery
+**Reconnaissance Focus:**
 
-### 💉 Module 02 — SQL Injection Assessment
+- Domain intelligence
+- DNS configuration
+- HTTP response headers
+- Directory enumeration
+- Exposed web resources
 
-<kbd>SEVERITY: CRITICAL</kbd>
+---
 
-**Affected Endpoint:**
-`/patient/login.php`
+## `03 // SQL INJECTION ANALYSIS`
 
-**Vulnerability:** SQL Injection Authentication Bypass
+<kbd>MODULE 02</kbd> <kbd>CRITICAL</kbd>
 
-The assessment notes report that improperly handled user input triggered verbose MySQL errors and allowed authentication bypass behavior.
+```text
+[!] VULNERABILITY DETECTED
+[!] TYPE: SQL INJECTION
+[!] ENDPOINT: /patient/login.php
+[!] RISK LEVEL: CRITICAL
+```
 
-**Potential Security Impact:**
+**Reported Vulnerability:**
+
+The assessment notes describe improperly handled SQL input and verbose MySQL error messages on the patient login endpoint.
+
+The report also describes an authentication bypass using a SQL injection proof of concept.
+
+**Potential Impact:**
+
+- Authentication bypass
 - Unauthorized portal access
-- Authentication control bypass
-- Potential exposure of sensitive application data
-- Possible compromise of database confidentiality
+- Sensitive data exposure
+- Database confidentiality risks
 
-**Recommended Mitigation:**
-- Prepared statements
-- Parameterized SQL queries
-- Server-side input validation
-- Least-privilege database permissions
-- Secure error handling
+**DEFENSIVE COUNTERMEASURES**
 
-### 🔐 Module 03 — Cryptographic & PDF Password Security
+```sql
+-- Recommended secure development approach
 
-<kbd>SEVERITY: MEDIUM</kbd>
+PREPARED STATEMENTS
+PARAMETERIZED QUERIES
+SERVER-SIDE VALIDATION
+LEAST PRIVILEGE
+SECURE ERROR HANDLING
+```
 
-**Assessment Focus:** Password protection of patient PDF reports.
+---
 
-**Tools Used:**
+## `04 // CRYPTOGRAPHIC SECURITY LAB`
+
+<kbd>MODULE 03</kbd> <kbd>MEDIUM RISK</kbd>
+
+```text
+[+] PDF HASH ANALYSIS
+[+] PASSWORD STRENGTH AUDIT
+[+] DICTIONARY-BASED TESTING
+```
+
+**Tools:**
+
 - OnlineHashCrack PDF Hash Extractor
 - NetworkWalks Password Cracker
 - rockyou.txt
 
-The supplied assessment notes report successful password recovery attempts against three encrypted PDF documents.
+The supplied assessment notes report that three password-protected PDF documents were successfully unlocked during password-strength testing.
 
-**Security Recommendations:**
-- Use strong, unique encryption passwords.
-- Enforce authenticated document access.
-- Protect encryption keys.
-- Avoid common and dictionary-based passwords.
+**Security Focus:**
 
-### 📂 Module 04 — Directory Enumeration & Database Exposure
+- Weak password identification
+- PDF encryption assessment
+- Dictionary attack resistance
+- Document access control
 
-<kbd>SEVERITY: HIGH</kbd>
+---
 
-**Reported Exposed Resource:**
+## `05 // DATABASE EXPOSURE INVESTIGATION`
 
-`/old/mediroza_db_backup_2019.sql`
+<kbd>MODULE 04</kbd> <kbd>HIGH RISK</kbd>
 
-The assessment notes describe a publicly accessible legacy SQL backup containing sensitive organizational information.
+```text
+[!] EXPOSED RESOURCE REPORTED
+
+/old/mediroza_db_backup_2019.sql
+
+[!] DATABASE BACKUP EXPOSURE
+[!] PERSONAL DATA RISK
+[!] BUSINESS CONFIDENTIALITY RISK
+```
 
 **Reported Exposure Summary:**
 
-| Data Category | Reported Records |
+| DATA CATEGORY | RECORD COUNT |
 |---|---:|
 | Employee Records | 30 |
 | Shareholder Records | 10 |
-| Database Backup | 1 |
+| SQL Backup Files | 1 |
 
-**Potential Impact:**
-- Employee privacy exposure
-- Salary confidentiality risks
-- Business information disclosure
-- Potential exposure of personal identifiers
+**Potentially Exposed Information:**
 
-Sensitive personal information is intentionally excluded from this repository.
+- Employee details
+- Department information
+- Salary information
+- Contact details
+- Shareholder information
+- Personal identification data
 
-### 🛡️ Module 05 — HTTP Security Headers Assessment
-
-<kbd>SEVERITY: LOW</kbd>
-
-The assessment notes identify potentially missing protective HTTP response headers.
-
-**Headers Reviewed:**
-- Content-Security-Policy (CSP)
-- X-Frame-Options
-- X-Content-Type-Options
-- Strict-Transport-Security (HSTS)
-
-**Recommendation:** Configure and validate appropriate HTTP security headers to improve browser-side defense-in-depth.
+All personal and confidential information is excluded from this public documentation.
 
 ---
 
-## 🚨 Vulnerability Risk Summary
+## `06 // SECURITY HEADER ANALYSIS`
 
-| Vulnerability | Severity | Status |
-|---|---|---|
-| SQL Injection Authentication Bypass | 🔴 CRITICAL | Reported Finding |
-| Legacy SQL Backup Exposure | 🔴 HIGH | Reported Finding |
-| Weak PDF Password Protection | 🟠 MEDIUM | Reported Finding |
-| Missing HTTP Security Headers | 🟢 LOW | Reported Finding |
+<kbd>MODULE 05</kbd> <kbd>LOW RISK</kbd>
 
-*Severity ratings are based on the supplied assessment findings and should be confirmed against the final evidence.*
+**Reported Missing Security Headers:**
+
+```http
+Content-Security-Policy
+X-Frame-Options
+X-Content-Type-Options
+Strict-Transport-Security
+```
+
+**Recommended Security Configuration:**
+
+- Implement Content Security Policy.
+- Configure anti-clickjacking protection.
+- Enable MIME-type sniffing protection.
+- Enforce HTTPS using HSTS where appropriate.
 
 ---
 
-## 🧰 Tools & Technologies
+## `07 // THREAT LEVEL MATRIX`
 
-| Tool | Purpose |
+| VULNERABILITY | RISK |
 |---|---|
-| Kali Linux | Security Testing Environment |
-| WHOIS | Domain Reconnaissance |
-| DIG | DNS Information Gathering |
-| CURL | HTTP Header Analysis |
-| FFUF | Directory Enumeration |
-| OnlineHashCrack | PDF Hash Extraction |
-| NetworkWalks Password Cracker | Password Security Audit |
-| rockyou.txt | Dictionary-Based Password Audit |
-
----
-
-## 🛠️ Recommended Security Improvements
-
-| Security Area | Recommended Action |
-|---|---|
-| SQL Injection | Implement prepared statements and parameterized queries. |
-| Authentication | Strengthen login validation and session management. |
-| Database Security | Remove publicly accessible backup files. |
-| Directory Security | Disable directory indexing. |
-| PDF Protection | Enforce strong encryption and access controls. |
-| HTTP Security | Configure appropriate security response headers. |
-| Monitoring | Enable security logging and continuous monitoring. |
-
----
-
-## 📁 Repository Structure
+| SQL Injection Authentication Bypass | 🔴 CRITICAL |
+| Exposed Legacy Database Backup | 🔴 HIGH |
+| Weak PDF Password Protection | 🟠 MEDIUM |
+| Missing HTTP Security Headers | 🟢 LOW |
 
 ```text
-MEDIROZA-HOSPITAL-PENTEST/
+╔══════════════════════════════════════════╗
+║          SECURITY ASSESSMENT             ║
+╠══════════════════════════════════════════╣
+║  CRITICAL  ██████████  SQL INJECTION     ║
+║  HIGH      ████████    DATABASE EXPOSURE ║
+║  MEDIUM    █████       PDF SECURITY      ║
+║  LOW       ██          HTTP HEADERS      ║
+╚══════════════════════════════════════════╝
+```
+
+---
+
+## `08 // DEFENSE & REMEDIATION`
+
+```bash
+[+] PATCH SQL INJECTION
+[+] REMOVE EXPOSED BACKUPS
+[+] DISABLE DIRECTORY INDEXING
+[+] STRENGTHEN PDF ENCRYPTION
+[+] IMPLEMENT SECURITY HEADERS
+[+] ENABLE SECURITY MONITORING
+[+] REVIEW ACCESS LOGS
+```
+
+**Priority:** Address the reported SQL injection and exposed database backup findings first.
+
+---
+
+## `09 // PROJECT FILE SYSTEM`
+
+```text
+MEDIROZA-PENTEST/
 │
 ├── README.md
 │
@@ -236,78 +290,67 @@ MEDIROZA-HOSPITAL-PENTEST/
 
 ---
 
-## 📸 Evidence & Documentation
+## `10 // SKILLS & TECHNOLOGIES`
 
-The `evidence/` directory is organized into separate folders for each assessment module.
-
-It is intended to contain:
-- Reconnaissance screenshots
-- Redacted SQL injection test evidence
-- PDF password audit summaries
-- Directory enumeration results
-- Redacted database exposure evidence
-
-**Main Deliverable:**
-
-📄 `Mediroza_Hospital_Penetration_Test_Report-v3.docx`
-
-The Word report contains the assessment overview, technical findings, risk ratings, and remediation recommendations.
-
----
-
-## 🎓 Skills Demonstrated
-
-Through this project, the following cybersecurity skills were practiced and documented:
+<p align="center">
+  <img src="https://img.shields.io/badge/KALI%20LINUX-black?style=flat-square&logo=kalilinux">
+  <img src="https://img.shields.io/badge/WHOIS-red?style=flat-square">
+  <img src="https://img.shields.io/badge/FFUF-black?style=flat-square">
+  <img src="https://img.shields.io/badge/SQL%20INJECTION-red?style=flat-square">
+  <img src="https://img.shields.io/badge/WEB%20SECURITY-black?style=flat-square">
+  <img src="https://img.shields.io/badge/ETHICAL%20HACKING-red?style=flat-square">
+</p>
 
 - Ethical Hacking
-- Web Application Security Testing
-- Black-Box Penetration Testing
+- Web Application Penetration Testing
+- Black-Box Security Assessment
 - Information Gathering
 - SQL Injection Assessment
-- Cryptographic Security Analysis
 - Password Security Auditing
 - Directory Enumeration
-- Sensitive Data Exposure Assessment
-- Vulnerability Documentation
-- Risk Assessment
-- Security Remediation
+- Vulnerability Analysis
+- Security Reporting
 
 ---
 
-## ⚠️ Disclaimer & Responsible Disclosure
+## `11 // ABOUT THE OPERATOR`
 
-This project is documented as an authorized cybersecurity assessment under the stated Networkwalks internship engagement.
+```text
+╔══════════════════════════════════════╗
+║             OPERATOR PROFILE         ║
+╠══════════════════════════════════════╣
+║                                      ║
+║  NAME     : AYESHA RAMZAN            ║
+║  ROLE     : CYBERSECURITY ENTHUSIAST ║
+║  DOMAIN   : ETHICAL HACKING          ║
+║  FOCUS    : WEB APPLICATION SECURITY ║
+║  PROGRAM  : NETWORKWALKS B084L       ║
+║                                      ║
+╚══════════════════════════════════════╝
+```
 
-All testing activities must remain within the formally approved scope and authorization period.
+**My Mission:** Learn how vulnerabilities work, understand attacker techniques, and use that knowledge to build a safer digital world.
+
+---
+
+## `12 // LEGAL DISCLAIMER`
+
+This project documents an assessment described as authorized under the Networkwalks cybersecurity internship engagement.
+
+All security testing must remain within the written authorization and approved scope.
 
 This repository is intended for educational and professional cybersecurity documentation.
 
-**Privacy Notice:** No real patient records, passwords, national identification numbers, session tokens, or unredacted personal information should be uploaded to this public repository.
-
-Unauthorized access, exploitation, or distribution of confidential information is not supported or encouraged.
-
----
-
-## 👩‍💻 Author
-
-<p align="center">
-
-  <b>AYESHA RAMZAN</b>
-
-  Cybersecurity Enthusiast | Ethical Hacking | Web Application Security
-
-  🔐 Learning to identify vulnerabilities and build stronger digital defenses.
-
-</p>
+No patient records, passwords, national identification numbers, session tokens, or unredacted personal information should be published.
 
 ---
 
 <p align="center">
 
-  <b>🛡️ SECURE THE DIGITAL WORLD — ONE VULNERABILITY AT A TIME.</b>
+### `CONNECTION TERMINATED...`
 
-  <br/>
+**[ THINK LIKE A HACKER. ACT LIKE A PROFESSIONAL. DEFEND LIKE AN EXPERT. ]**
 
-  <img src="https://img.shields.io/badge/MADE%20WITH-PASSION%20FOR%20CYBERSECURITY-red?style=for-the-badge" />
+<img src="https://img.shields.io/badge/BUILT%20BY-AYESHA%20RAMZAN-red?style=for-the-badge&logo=github">
 
 </p>
